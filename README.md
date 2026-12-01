@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## 3Dコンフィギュレーター
 
-## Getting Started
+アパレルECサイトで使われている靴をカスタマイズオーダーするための3Dコンフィギュレーターです。
 
-First, run the development server:
+**デモ**: https://3-d-configurator-silk.vercel.app/
+
+**画面イメージ**
+
+<img src="./assets/intro.gif" alt="パーツ選択と色変更のでも" width="720" />
+
+**スマホでの表示**
+
+<img src="./assets/mobile-image.jpg" alt="スマホ画面での表示例" width="300">
+
+## 作った理由
+
+Eコマースにおいて大手プラットフォームに販売が集中する中、手数料や価格競争などの懸念から自社ECサイトへ顧客を誘導したいブランドやメーカーは少なくありません。
+しかし、使い慣れたUIやポイント制度などの利便性を超えて自社サイトを選んでもらうには、そのサイトならではの価値提供が必要です。
+
+自社ECならではの強みの一つに「カスタマイズオーダー」があります。
+直感的な操作でカスタマイズを行い、その結果を反映した3Dモデルをその場で確認できるリッチな機能を、自社サイトへ手軽に組み込める形を目指して作成しました。
+
+## 主な機能
+
+- **3Dモデルの360度回転:** マウス操作で視点を自由に回転可能
+- **部位ごとのカラー編集:** 選択したパーツの色をカラーパレットから変更可能
+- **柔軟な部位選択:**
+  - 3Dモデル上のパーツを直接クリック
+  - 「メニュー」ボタンから開くパーツリストから選択
+  - 左右の矢印操作による切り替え
+- **表示領域・レイアウト調整:** メニュー左側のボタンでメニューサイズとモデル表示領域を変更可能
+- **タッチ操作対応:** パーツリストの表示やメニューサイズの変更はタッチ操作でも利用可能
+
+## 使用技術と選定理由
+
+### アプリケーション・3D
+
+- **Next.js (16) / React (19) / TypeScript:** 型安全に状態管理やコンポーネント設計を行い、保守性を高めるため選定。
+- **Three.js / @react-three/fiber / @react-three/drei:** Reactコンポーネントとして3Dシーンやカメラ・モデル操作を扱いやすくするため選定。
+- **Tailwind CSS (v4):** ユーティリティベースでUIやレスポンシブ・表示領域の調整を素早く行うため選定。
+- **Motion / react-icons:** スムーズなアニメーションやUIインタラクション・アイコン表示を実装するため選定。
+
+### インフラ・デプロイ
+
+- **Vercel:** Next.jsとの親和性が高く、GitHub連携による継続的なデプロイで公開環境を素早く確認・共有できるため選定。
+
+### 開発環境・コード品質
+
+- **ESLint / Prettier (`prettier-plugin-tailwindcss`):** コードスタイルや未使用インポート・import順などを統一し、可読性を保つため導入。
+- **Husky / lint-staged:** コミット時に変更ファイルへ自動Lint・フォーマットを適用し、品質のばらつきを防ぐため導入。
+
+## 工夫した点
+
+- **複数の選択手段の両立:** 細かいパーツはモデル上で直接選びにくく、逆に一覧だけだとどの部位か分かりにくいため、モデルクリック・パーツリスト・左右矢印操作の複数経路を用意しました。
+- **表示領域とタッチ操作への配慮:** 3Dモデルを確認しやすいよう、メニューサイズとモデル表示領域を変更できるようにし、タッチ操作でも利用しやすいUIを意識しました。
+- **コード品質の自動化:** `husky` と `lint-staged` を組み合わせ、コミット前に整形・チェックが走る仕組みを整えました。
+
+## ローカルでの起動
+
+- **Node.js**: `20.9.0` 以上（`22.x` LTS推奨）
+- **パッケージマネージャー**: npm
 
 ```bash
+git clone https://github.com/gusutaharu/3DConfigurator.git
+
+cd 3DConfigurator
+
+npm install
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 作者
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- GitHub: https://github.com/gusutaharu
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## クレジット・参考文献
 
-## Learn More
+### 使用した3Dモデル
 
-To learn more about Next.js, take a look at the following resources:
+- **モデル名:** 【Materials Variants Shoe】
+- **配布元:** 【https://github.khronos.org/glTF-Assets/model/MaterialsVariantsShoe】
+- **ライセンス:** Materials Variants Shoe by Shopify, Inc. (CC BY 4.0)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 参考にしたサイト
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 【NIKE公式サイト】（　https://www.nike.com/jp/　）
+  - 参考にした点： カスタマイズ画面のUI構成や操作感を参考にしました
+- https://gltf.pmnd.rs/
+  - glbデータをどのように扱うかの基礎をこのサイトで動かしイメージを掴むのに利用しました。
